@@ -30,9 +30,9 @@ const ArticleTitle: QuartzComponent = ({
       </h1>
 
       {subtitle && (
-        <h3 class={classNames(displayClass, "article-subtitle")}>
+        <h2 class={classNames(displayClass, "article-subtitle")}>
           {subtitle}
-        </h3>
+        </h2>
       )}
     </>
   )
