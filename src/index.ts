@@ -1,6 +1,10 @@
+import type { QuartzComponentConstructor } from "@quartz-community/types";
 import RecentNotesComponent from "./components/RecentNotes";
+import type { RecentNotesOptions } from "./components/RecentNotes";
 
-export const RecentNotes = RecentNotesComponent;
+export const RecentNotes: QuartzComponentConstructor<
+  Partial<RecentNotesOptions>
+> = RecentNotesComponent;
 
 export {
   filterListedPages,
@@ -12,7 +16,6 @@ export {
 
 export type { RecentNotesOptions } from "./components/RecentNotes";
 
-// Re-export shared types from @quartz-community/types
 export type {
   QuartzComponent,
   QuartzComponentProps,
