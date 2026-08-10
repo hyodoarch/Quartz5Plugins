@@ -112,6 +112,7 @@ export default ((userOpts?: Partial<RecentNotesOptions>) => {
         <ul class="recent-ul">
           {pages.slice(0, opts.limit).map((page) => {
             const title = page.frontmatter?.title ?? "Untitled";
+            const subtitle = page.frontmatter?.subtitle;
             const tags = page.frontmatter?.tags ?? [];
 
             return (
@@ -123,6 +124,9 @@ export default ((userOpts?: Partial<RecentNotesOptions>) => {
                         {title}
                       </a>
                     </h3>
+                   {subtitle && (
+                     <p class="section-subtitle">{subtitle}</p>
+                   )}
                   </div>
                   {page.dates && getDate(withResolvedDateType(page, cfg)) && (
                     <p class="meta">
