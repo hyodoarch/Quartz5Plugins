@@ -1,11 +1,15 @@
+import RecentNotesComponent from "./components/RecentNotes";
+
+export const RecentNotes = RecentNotesComponent;
+
 export {
-  default as RecentNotes,
   filterListedPages,
   isTagPageSlug,
   isFolderPageSlug,
   resolveDefaultDateType,
   withResolvedDateType,
 } from "./components/RecentNotes";
+
 export type { RecentNotesOptions } from "./components/RecentNotes";
 
 // Re-export shared types from @quartz-community/types
