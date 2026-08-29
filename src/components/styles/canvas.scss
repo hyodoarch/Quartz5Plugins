@@ -79,6 +79,8 @@
   .canvas-node-content {
     white-space: pre-wrap;
     display: flex;
+    flex-direction: column;
+    row-gap: 0.7em;
     align-items: center;
     justify-content: center;
     text-align: center;
