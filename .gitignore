@@ -1,0 +1,5 @@
+node_modules/
+coverage/
+
+# Quartz community plugins commit dist/ for installation without a local build.
+!dist/

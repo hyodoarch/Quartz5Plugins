@@ -1,0 +1,84 @@
+{
+  "name": "quartz-auto-link-card-enhanced",
+  "version": "0.1.0",
+  "description": "Quartz v5 transformer for Obsidian Auto Card Link Enhanced cardlink blocks.",
+  "type": "module",
+  "license": "MIT",
+  "author": "hyodoarch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hyodoarch/quartz-auto-link-card-enhanced.git"
+  },
+  "keywords": [
+    "quartz",
+    "quartz-plugin",
+    "obsidian",
+    "cardlink",
+    "auto-card-link",
+    "rehype"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup && npm run smoke:dist",
+    "format": "prettier . --check",
+    "format:write": "prettier . --write",
+    "smoke:dist": "node test/dist-smoke.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run format && npm run test",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@quartz-community/types": "^0.3.0",
+    "unist-util-visit": "^5.0.0",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.4",
+    "@types/node": "^24.10.0",
+    "esbuild": "^0.27.2",
+    "hast-util-to-html": "^9.0.5",
+    "prettier": "^3.6.2",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "sass": "^1.97.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5",
+    "vfile": "^6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10.9.2"
+  },
+  "quartz": {
+    "name": "quartz-auto-link-card-enhanced",
+    "displayName": "Quartz Auto Link Card Enhanced",
+    "category": "transformer",
+    "version": "0.1.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 15,
+    "defaultEnabled": true,
+    "defaultOptions": {}
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
