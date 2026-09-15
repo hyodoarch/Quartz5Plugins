@@ -6,6 +6,11 @@ export function simplifySlug(fp: string): string {
 
 export function resolveRelative(current: string, target: string): string {
   const simplified = simplifySlug(target);
+
+  if (current === "404") {
+    return `/${simplified}`;
+  }
+
   const rootPath = pathToRoot(current);
   return joinSegments(rootPath, simplified);
 }
