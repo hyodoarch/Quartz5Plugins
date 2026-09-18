@@ -1,4 +1,4 @@
-# canvas-page — Advanced Canvas support fork
+# Quartz Advanced Canvas Pages
 
 Quartz Community の [`canvas-page`](https://github.com/quartz-community/canvas-page) をフォークし、Obsidian の **Advanced Canvas** で追加される表示設定の一部を Quartz v5 上でも再現できるようにした個人フォークです。
 
@@ -89,79 +89,27 @@ Advanced Canvas のすべての追加属性を解釈するわけではありま�
 
 ## Installation
 
-Quartz v5 の plugin は `.quartz/plugins/` に展開され、使用するリポジトリと commit は `quartz.lock.json` に記録されます。
-
-### 手順
-
-#### 1. 新規にこの fork を使う場合
-
-Quartz プロジェクトのルートで実行します。
+Quartz v5 のプロジェクトルートで実行します。
 
 ```bash
-npx quartz plugin add github:hyodoarch/canvas-page
+npx quartz plugin add github:hyodoarch/quartz-advanced-canvas-pages
 ```
 
-その後、後述する `quartz.config.yaml` の設定を確認し、必要なら次を実行して config と plugin の状態を同期します。
+### 名称変更と既存環境からの移行
 
-```bash
-npx quartz plugin install --from-config
-```
+以前は `hyodoarch/canvas-page` という名称で公開していましたが、Quartz Community 公式の `canvas-page` と明確に区別するため、`quartz-advanced-canvas-pages` へ名称変更しました。Advanced Canvas の表示機能は変更していません。
 
-インストール状況は次で確認できます。
-
-```bash
-npx quartz plugin list
-```
-
-#### 2. Quartz Community 公式版からこの fork へ切り替える場合
-
-すでに `github:quartz-community/canvas-page` を使用している場合は、同名の `canvas-page` plugin を別ソースへ切り替えるため、いったん既存版を削除してから fork 版を追加する方法を推奨します。
+旧 fork または Quartz Community 公式版を使用中の場合は、先に `quartz.config.yaml` の既存 options と order を控えてから、旧 plugin を削除し、新しい plugin を追加します。同じ `canvas` page type を提供するため、両方を同時に有効にしないでください。
 
 ```bash
 npx quartz plugin remove canvas-page
-npx quartz plugin add github:hyodoarch/canvas-page
+npx quartz plugin add github:hyodoarch/quartz-advanced-canvas-pages
 ```
 
-その後、`quartz.config.yaml` の `source` が `github:hyodoarch/canvas-page` になっていることを確認します。
-
-必要に応じて、
-
-```bash
-npx quartz plugin install --from-config
-```
-
-を実行してください。
-
-> `remove` → `add` が必要なのは、Quartz Community 公式版からこの fork に初めて切り替えるときです。すでに fork 版を使用している場合、更新のたびにアンインストールする必要はありません。
-
-#### 3. fork の最新版へ更新する場合
-
-このリポジトリ側に新しい commit が追加された後、Quartz サイト側では次を実行します。
-
-```bash
-npx quartz plugin install --latest canvas-page
-```
-
-これにより `canvas-page` の最新版が取得され、`quartz.lock.json` の commit も更新されます。
-
-その後、ローカルで確認します。
-
-```bash
-npx quartz build --serve
-```
-
-問題がなければ、少なくとも更新された `quartz.lock.json` をサイト側の Git リポジトリへ commit / push してください。
-
----
-
-## ファイルの設定変更
-
-### 1. `quartz.config.yaml`
-
-Quartz Community 公式版から切り替える場合は、`canvas-page` の `source` を fork 版へ変更します。
+`remove` / `add` は config も更新するため、追加後に既存 options と order を戻してください。以下はこのサイトの設定例です。
 
 ```yaml
-- source: github:hyodoarch/canvas-page
+- source: github:hyodoarch/quartz-advanced-canvas-pages
   enabled: true
   options:
     enableInteraction: true
@@ -171,57 +119,27 @@ Quartz Community 公式版から切り替える場合は、`canvas-page` の `so
   order: 50
 ```
 
-最低限の設定でよければ、次でも構いません。
-
-```yaml
-- source: github:hyodoarch/canvas-page
-  enabled: true
-```
-
-このリポジトリで使用している `minZoom: 0.02` などの値はサイト側の設定であり、plugin 自体の必須値ではありません。
-
-### 2. `quartz.lock.json`
-
-`quartz.lock.json` は **手作業で編集しません**。
-
-`plugin add` や `plugin install --latest` の実行によって自動的に更新されます。
-
-fork 版を使用している場合、`canvas-page` の項目は概ね次のようになります。
-
-```json
-"canvas-page": {
-  "source": "github:hyodoarch/canvas-page",
-  "resolved": "https://github.com/hyodoarch/canvas-page.git",
-  "commit": "<current commit>",
-  "installedAt": "<timestamp>"
-}
-```
-
-確認すべき重要な点は、
-
-```json
-"source": "github:hyodoarch/canvas-page"
-```
-
-となっていることです。
-
-このファイルは GitHub Actions などの CI 環境でも同じ plugin commit を再現するために必要なので、更新後は site repository に commit してください。
-
-### 3. `.github/workflows/deploy.yml`
-
-通常、Quartz v5 の plugin は `quartz.lock.json` をもとに、
+`minZoom: 0.02` はサイト側の設定です。plugin の既定値は引き続き `0.1` です。
 
 ```bash
-npx quartz plugin install
+npx quartz plugin list
+npx quartz build --serve
 ```
 
-で CI 上にもインストールできます。
+GitHub source に従い、インストール先は `.quartz/plugins/quartz-advanced-canvas-pages`、`quartz.lock.json` のキーは `quartz-advanced-canvas-pages` になります。manifest の内部名 `quartz.name` は `advanced-canvas-pages`、displayName は `Advanced Canvas Pages` です。page type の `canvas` と frame の `CanvasFrame` は変更しません。
 
-ただし、`.quartz/plugins` を GitHub Actions でキャッシュしている場合、同じ plugin 名 `canvas-page` のままソースを Quartz Community 版から fork 版へ切り替えると、古い plugin directory が残る可能性があります。
+### 最新版へ更新する場合
 
-そのため、この fork を実際に使用しているサイトでは、`deploy.yml` で `canvas-page` を明示的に削除し、lockfile から clean install するようにしています。
+```bash
+npx quartz plugin install --latest quartz-advanced-canvas-pages
+npx quartz build --serve
+```
 
-例:
+`quartz.lock.json` は CLI により更新します。commit や installedAt を手入力せず、更新された config と lockfile をサイト側へ commit / push してください。
+
+### GitHub Actions
+
+通常の lockfile からのインストールを使用します。旧 `canvas-page` 専用の directory 削除と clean install は取り除き、新名称向けの同じ特別処理は追加しません。他の plugin 用の処理は維持してください。
 
 ```yaml
 - name: Cache Quartz plugins
@@ -229,41 +147,12 @@ npx quartz plugin install
   with:
     path: .quartz/plugins
     key: ${{ runner.os }}-plugins-${{ hashFiles('quartz.lock.json') }}
-    restore-keys: |
-      ${{ runner.os }}-plugins-
 
 - name: Install Quartz plugins
-  run: |
-    rm -rf .quartz/plugins/canvas-page
-    npx quartz plugin install --clean canvas-page
-    npx quartz plugin install
+  run: npx quartz plugin install
 ```
 
-すでに他の fork plugin も同様に clean install している場合は、その処理の中へ `canvas-page` を追加してください。
-
-このサイトで実際に使用している形は、概ね次のようになっています。
-
-```yaml
-- name: Install Quartz plugins
-  run: |
-    rm -rf .quartz/plugins/graph
-    rm -rf .quartz/plugins/article-title
-    rm -rf .quartz/plugins/folder-page
-    rm -rf .quartz/plugins/tag-page
-    rm -rf .quartz/plugins/recent-notes
-    rm -rf .quartz/plugins/canvas-page
-
-    npx quartz plugin install --clean graph
-    npx quartz plugin install --clean article-title
-    npx quartz plugin install --clean folder-page
-    npx quartz plugin install --clean tag-page
-    npx quartz plugin install --clean recent-notes
-    npx quartz plugin install --clean canvas-page
-
-    npx quartz plugin install
-```
-
-> `deploy.yml` の変更は、この plugin 自体の必須条件ではありません。plugin cache を使わない構成や、標準の `npx quartz plugin install` だけで正しく再現できる CI では追加不要です。キャッシュされた同名 plugin の取り違えを避けるための防御的な設定です。
+lockfile の変更により cache key も変わります。
 
 ## Configuration
 

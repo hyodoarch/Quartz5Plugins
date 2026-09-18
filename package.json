@@ -1,14 +1,14 @@
 {
-  "name": "@quartz-community/canvas-page",
+  "name": "quartz-advanced-canvas-pages",
   "version": "0.1.0",
-  "description": "JSON Canvas (Obsidian .canvas) page type plugin for Quartz v5. Renders interactive canvas visualizations with nodes and edges.",
+  "description": "Advanced Canvas support fork of Quartz Community's canvas-page plugin for Quartz v5. Renders interactive JSON Canvas visualizations with selected Advanced Canvas styles.",
   "type": "module",
   "license": "MIT",
-  "author": "Quartz Community",
+  "author": "hyodoarch",
   "homepage": "https://quartz.jzhao.xyz",
   "repository": {
     "type": "git",
-    "url": "https://github.com/quartz-community/canvas-page"
+    "url": "https://github.com/hyodoarch/quartz-advanced-canvas-pages"
   },
   "keywords": [
     "quartz",
@@ -95,8 +95,8 @@
     "@changesets/cli": "^2.29.2"
   },
   "quartz": {
-    "name": "canvas-page",
-    "displayName": "Canvas Page",
+    "name": "advanced-canvas-pages",
+    "displayName": "Advanced Canvas Pages",
     "category": [
       "pageType",
       "component"
