@@ -51,7 +51,11 @@ function standaloneImage(node: RootContent): Element | undefined {
   if (!classes.includes("image-embed")) return;
   const children = node.children.filter((item) => !isWhitespaceText(item));
   const image = children[0];
-  return children.length === 1 && image && isImageElement(image) ? image : undefined;
+  if (children.length !== 1 || !image || !isImageElement(image)) return;
+  // OFM supplies the original filename as alt when ![[file.png]] has no alias.
+  const name = propertyString(node.properties.src)?.split("/").pop();
+  if (name && image.properties.alt === name) return;
+  return image;
 }
 
 function isElementContent(node: RootContent): node is ElementContent {

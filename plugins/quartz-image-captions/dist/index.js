@@ -12990,7 +12990,10 @@ function standaloneImage(node2) {
   if (!classes.includes("image-embed")) return;
   const children = node2.children.filter((item) => !isWhitespaceText(item));
   const image3 = children[0];
-  return children.length === 1 && image3 && isImageElement(image3) ? image3 : void 0;
+  if (children.length !== 1 || !image3 || !isImageElement(image3)) return;
+  const name = propertyString(node2.properties.src)?.split("/").pop();
+  if (name && image3.properties.alt === name) return;
+  return image3;
 }
 function isElementContent(node2) {
   return node2.type !== "doctype";
