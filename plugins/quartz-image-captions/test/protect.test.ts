@@ -31,9 +31,9 @@ describe("caption Markdown link protection", () => {
       /!\[\[image\.jpg\|(.+)\]\]/,
     );
 
-    expect(match?.[1]).toBeDefined();
+    if (!match?.[1]) throw new Error("Caption alias was not protected");
 
-    const restored = decodeProtectedCaptionAlias(match![1]);
+    const restored = decodeProtectedCaptionAlias(match[1]);
 
     expect(restored).toBe(
       "Caption [Wikipedia](https://example.com)|right|350",

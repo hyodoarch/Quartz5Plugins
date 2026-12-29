@@ -40,6 +40,20 @@ function isImageElement(node: RootContent): node is Element {
   return node.type === "element" && node.tagName === "img";
 }
 
+// Quartz 5.6 wraps Obsidian images in a span. Only unwrap that exact
+// shape, leaving links, other inline markup and uncaptioned paragraphs intact.
+function standaloneImage(node: RootContent): Element | undefined {
+  if (node.type !== "element") return;
+  if (node.tagName === "img") return node;
+  if (node.tagName !== "span") return;
+  const cls = node.properties.className;
+  const classes = Array.isArray(cls) ? cls : String(cls ?? "").split(/\s+/);
+  if (!classes.includes("image-embed")) return;
+  const children = node.children.filter((item) => !isWhitespaceText(item));
+  const image = children[0];
+  return children.length === 1 && image && isImageElement(image) ? image : undefined;
+}
+
 function isElementContent(node: RootContent): node is ElementContent {
   return node.type !== "doctype";
 }
@@ -146,7 +160,7 @@ function transformTree(root: Root, options: ImageCaptionsOptions): void {
           (node) => !isImageParagraphSeparator(node),
         );
 
-        const images = meaningful.filter(isImageElement);
+        const images = meaningful.map(standaloneImage).filter((image): image is Element => !!image);
 
         // p の内容が画像だけなら、
         // 1枚でも複数枚でもそれぞれ figure に変換する
@@ -194,7 +208,7 @@ const rehypeImageCaptions = (options: ImageCaptionsOptions): Plugin<[], Root> =>
 /**
  * Quartz v5 transformer compatible with Obsidian Image Captions notation.
  *
- * Recommended order: 35, after ObsidianFlavoredMarkdown (30) and before
+ * Use order 45 after ObsidianFlavoredMarkdown (40) in Quartz 5.6, before
  * CrawlLinks (60). ObsidianFlavoredMarkdown first turns ![[...]] embeds into
  * image nodes; this plugin then wraps captioned images in figure/figcaption.
  */

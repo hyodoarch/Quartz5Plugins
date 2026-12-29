@@ -6,7 +6,7 @@ export { ImageCaptionAlignment } from './types.js';
 /**
  * Quartz v5 transformer compatible with Obsidian Image Captions notation.
  *
- * Recommended order: 35, after ObsidianFlavoredMarkdown (30) and before
+ * Use order 45 after ObsidianFlavoredMarkdown (40) in Quartz 5.6, before
  * CrawlLinks (60). ObsidianFlavoredMarkdown first turns ![[...]] embeds into
  * image nodes; this plugin then wraps captioned images in figure/figcaption.
  */

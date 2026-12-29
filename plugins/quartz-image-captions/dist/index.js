@@ -12981,6 +12981,17 @@ function isImageParagraphSeparator(node2) {
 function isImageElement(node2) {
   return node2.type === "element" && node2.tagName === "img";
 }
+function standaloneImage(node2) {
+  if (node2.type !== "element") return;
+  if (node2.tagName === "img") return node2;
+  if (node2.tagName !== "span") return;
+  const cls = node2.properties.className;
+  const classes = Array.isArray(cls) ? cls : String(cls ?? "").split(/\s+/);
+  if (!classes.includes("image-embed")) return;
+  const children = node2.children.filter((item) => !isWhitespaceText(item));
+  const image3 = children[0];
+  return children.length === 1 && image3 && isImageElement(image3) ? image3 : void 0;
+}
 function isElementContent(node2) {
   return node2.type !== "doctype";
 }
@@ -13043,7 +13054,7 @@ function transformTree(root3, options) {
         const meaningful = child.children.filter(
           (node2) => !isImageParagraphSeparator(node2)
         );
-        const images = meaningful.filter(isImageElement);
+        const images = meaningful.map(standaloneImage).filter((image3) => !!image3);
         if (meaningful.length > 0 && images.length === meaningful.length) {
           const figures = images.map((image3) => makeFigure(image3, options));
           if (figures.length > 0 && figures.every((figure) => figure !== void 0)) {
