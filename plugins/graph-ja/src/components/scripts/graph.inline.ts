@@ -18,7 +18,20 @@ import {
     return simplifySlug(value);
   }
   
+  function navigateToNode(id) {
+    if (window.quartzOffline) {
+      // Resolve against the exported site, even on Windows drive-letter URLs.
+      const depth = (document.body.dataset.slug || "").split("/").length - 1;
+      const root = new URL("../".repeat(depth) || "./", location.href);
+      const path = id.replace(/^\/+/, "") || "index";
+      window.spaNavigate(new URL(path, root));
+      return;
+    }
+    window.location.href = resolveBasePath(id);
+  }
+
   function getSlugFromUrl() {
+    if (window.quartzOffline) return document.body.dataset.slug || "index";
     var slug = getFullSlugFromUrl();
 
     try {
@@ -568,8 +581,7 @@ import {
           renderPixiFromD3();
 
           if (Date.now() - dragStartTime < 500) {
-            var target = resolveBasePath(event.subject.id);
-            window.location.href = target;
+            navigateToNode(event.subject.id);
           }
         };
 
@@ -586,8 +598,7 @@ import {
         for (var i = 0; i < nodeRenderData.length; i++) {
           (function (nodeData) {
             nodeData.gfx.on("click", function () {
-              var target = resolveBasePath(nodeData.simulationData.id);
-              window.location.href = target;
+              navigateToNode(nodeData.simulationData.id);
             });
           })(nodeRenderData[i]);
         }
