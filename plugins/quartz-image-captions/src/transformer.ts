@@ -53,7 +53,7 @@ function standaloneImage(node: RootContent): Element | undefined {
   const image = children[0];
   if (children.length !== 1 || !image || !isImageElement(image)) return;
   // OFM supplies the original filename as alt when ![[file.png]] has no alias.
-  const name = propertyString(node.properties.src)?.split("/").pop();
+  const name = propertyString(node.properties.src);
   if (name && image.properties.alt === name) return;
   return image;
 }

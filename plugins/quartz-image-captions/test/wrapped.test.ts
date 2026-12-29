@@ -4,9 +4,9 @@ import type { Element, Root } from "hast";
 import { ImageCaptions } from "../src/transformer";
 vi.mock("../src/styles/image-captions.scss", () => ({ default: "" }));
 
-function render(wrapped: boolean, alt: string, mixed = false) {
+function render(wrapped: boolean, alt: string, mixed = false, src = "lotus.jpg") {
   const image: Element = { type: "element", tagName: "img", properties: { src: "lotus.jpg", alt, width: 300 }, children: [] };
-  const span: Element = { type: "element", tagName: "span", properties: { className: ["image-embed", "is-loaded"], src: "lotus.jpg" }, children: [image] };
+  const span: Element = { type: "element", tagName: "span", properties: { className: ["image-embed", "is-loaded"], src }, children: [image] };
   const paragraph: Element = { type: "element", tagName: "p", properties: {}, children: [wrapped ? span : image] };
   if (mixed) paragraph.children.push({ type: "text", value: "本文" });
   const root: Root = { type: "root", children: [paragraph] };
@@ -27,3 +27,5 @@ it("preserves uncaptioned wrappers", () => expect(render(true, "").children[0]).
 it("keeps inline images inside prose", () => expect(render(true, "蓮", true).tagName).toBe("p"));
 
 it("does not caption OFM filename fallbacks", () => expect(render(true, "lotus.jpg").tagName).toBe("p"));
+
+it("keeps explicit Markdown image labels", () => expect(render(true, "lotus.jpg", false, "/images/lotus.jpg").tagName).toBe("figure"));

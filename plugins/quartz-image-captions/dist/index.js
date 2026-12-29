@@ -12991,7 +12991,7 @@ function standaloneImage(node2) {
   const children = node2.children.filter((item) => !isWhitespaceText(item));
   const image3 = children[0];
   if (children.length !== 1 || !image3 || !isImageElement(image3)) return;
-  const name = propertyString(node2.properties.src)?.split("/").pop();
+  const name = propertyString(node2.properties.src);
   if (name && image3.properties.alt === name) return;
   return image3;
 }
