@@ -19,18 +19,32 @@ function makeProcessedContent(
 function generate(
   plugin: ReturnType<typeof TagPage>,
   content: ProcessedContent[],
+  virtualPages?: ProcessedContent[],
 ): { slug: string; title: string }[] {
   const generateFn = plugin.generate;
   if (!generateFn) throw new Error("TagPage.generate is undefined");
   const pages = generateFn({
     content,
     cfg: { locale: "en-US" } as never,
-    ctx: {} as never,
+    ctx: { virtualPages } as never,
   });
   return pages.map((p) => ({ slug: String(p.slug), title: p.title }));
 }
 
 describe("TagPage pageType generate", () => {
+  it("generates links for listed virtual pages and excludes private tags", () => {
+    const pages = generate(TagPage(), [], [
+      makeProcessedContent("drawing", { tags: ["drawing/vector", "shared"] }),
+      makeProcessedContent("secret", { tags: ["hidden"], unlisted: true }),
+      makeProcessedContent("tags/shared"),
+    ]);
+    expect(pages.map((p) => p.slug).sort()).toEqual([
+      "tags/drawing",
+      "tags/drawing/vector",
+      "tags/index",
+    ]);
+  });
+
   it("discovers tags from listed pages", () => {
     const plugin = TagPage();
     const virtualPages = generate(plugin, [

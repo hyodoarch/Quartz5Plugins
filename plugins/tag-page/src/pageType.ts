@@ -3,6 +3,7 @@ import type {
   PageMatcher,
   FullSlug,
   VirtualPage,
+  ProcessedContent,
 } from "@quartz-community/types";
 import TagContentComponent from "./components/TagContent";
 import { i18n } from "./i18n";
@@ -24,8 +25,11 @@ export const TagPage: QuartzPageTypePlugin<TagPageOptions> = (opts) => ({
   name: "TagPage",
   priority: 10,
   match: tagMatcher,
-  generate({ content, cfg }) {
-    const allFiles = content
+  generate({ content, cfg, ctx }) {
+    // TagContent lists earlier virtual pages too. Older Quartz versions may omit them.
+    const virtual = (ctx as { virtualPages?: ProcessedContent[] })?.virtualPages ?? [];
+    const pages = [...content, ...virtual];
+    const allFiles = pages
       .map((c) => c[1].data)
       .filter((d) => (d as { unlisted?: unknown } | undefined)?.unlisted !== true);
     const locale = (cfg as { locale?: string } | undefined)?.locale ?? "en-US";
@@ -39,7 +43,7 @@ export const TagPage: QuartzPageTypePlugin<TagPageOptions> = (opts) => ({
     tags.add("index");
 
     const existingTagSlugs = new Set<string>();
-    for (const [, file] of content) {
+    for (const [, file] of pages) {
       const slug = (file.data as { slug?: string } | undefined)?.slug;
       if (slug && slug.startsWith("tags/")) {
         existingTagSlugs.add(slug);

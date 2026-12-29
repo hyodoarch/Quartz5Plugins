@@ -1,6 +1,6 @@
 # tag-page
 
-タグ別一覧。副題・階層タグ・件数を確認し、記事のURLが一覧と一致すること。
+タグ別一覧。先に生成された公開の仮想ページ（Excalidraw など）もタグの集計対象。非掲載ページのタグは除外し、既存のタグページは重複生成しない。副題・階層タグ・件数を確認し、記事のURLが一覧と一致すること。
 
 - 由来　[quartz-community/tag-page](https://github.com/quartz-community/tag-page)
 - 集約元　[hyodoarch/tag-page の取り込み時点](https://github.com/hyodoarch/tag-page/tree/c8785b56709abbc1a42d96c662ac1bef3eac4c4d)
