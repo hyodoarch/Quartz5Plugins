@@ -7,11 +7,12 @@
   "author": "hyodo",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hyodoarch/quartz-image-grid-captions.git"
+    "url": "https://github.com/hyodoarch/Quartz5Plugins.git",
+    "directory": "plugins/quartz-image-grid-captions"
   },
-  "homepage": "https://github.com/hyodoarch/quartz-image-grid-captions#readme",
+  "homepage": "https://github.com/hyodoarch/Quartz5Plugins/tree/main/plugins/quartz-image-grid-captions#readme",
   "bugs": {
-    "url": "https://github.com/hyodoarch/quartz-image-grid-captions/issues"
+    "url": "https://github.com/hyodoarch/Quartz5Plugins/issues"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

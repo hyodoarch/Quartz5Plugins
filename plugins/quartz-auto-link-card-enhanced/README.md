@@ -28,25 +28,24 @@ favicon: "[[assets/favicon.png]]"
 
 ## Installation
 
-```bash
-npx quartz plugin add github:hyodoarch/quartz-auto-link-card-enhanced
-```
-
-The transformer must run before `syntax-highlighting` and before `crawl-links`. Its manifest defaults to order `15`.
+Add this entry under `plugins` in `quartz.config.yaml`. For an existing installation, replace the old source and retain your options. Run the transformer before `syntax-highlighting` and `crawl-links`.
 
 ```yaml
 plugins:
-  - source: github:hyodoarch/quartz-auto-link-card-enhanced
+  - source:
+      repo: github:hyodoarch/Quartz5Plugins
+      subdir: plugins/quartz-auto-link-card-enhanced
+      name: quartz-auto-link-card-enhanced
     enabled: true
     order: 15
+```
 
-  - source: github:quartz-community/syntax-highlighting
-    enabled: true
-    order: 20
+In a clean Quartz 5.6 working copy, review the dry run for changes to other plugins before continuing. Check the source and commit in `quartz.lock.json`.
 
-  - source: github:quartz-community/crawl-links
-    enabled: true
-    order: 60
+```sh
+npx quartz plugin install --from-config --dry-run
+npx quartz plugin install --from-config
+npx quartz build
 ```
 
 ## Development
@@ -59,10 +58,10 @@ npm run check
 npm run build
 ```
 
-For local Quartz testing:
+For local Quartz testing with Quartz5Plugins next to the site directory:
 
 ```powershell
-npx quartz plugin add ..\quartz-auto-link-card-enhanced
+npx quartz plugin add ../Quartz5Plugins/plugins/quartz-auto-link-card-enhanced
 npx quartz build --serve
 ```
 

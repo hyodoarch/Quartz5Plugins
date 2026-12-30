@@ -7,7 +7,8 @@
   "author": "hyodoarch",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hyodoarch/quartz-auto-link-card-enhanced.git"
+    "url": "https://github.com/hyodoarch/Quartz5Plugins.git",
+    "directory": "plugins/quartz-auto-link-card-enhanced"
   },
   "keywords": [
     "quartz",

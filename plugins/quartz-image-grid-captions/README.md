@@ -4,18 +4,24 @@ Obsidian版 Image Grid Captions と同一の fenced code block で、画像を�
 
 ## 導入
 
-Quartzの `quartz.config.yaml` の `plugins` に追加します。
+Quartz の `quartz.config.yaml` に次の項目を追加します。移行時は既存の `source` を置き換え、オプションを維持します。
 
 ```yaml
-  - source: github:hyodoarch/quartz-image-grid-captions
+plugins:
+  - source:
+      repo: github:hyodoarch/Quartz5Plugins
+      subdir: plugins/quartz-image-grid-captions
+      name: quartz-image-grid-captions
     enabled: true
     order: 70
 ```
 
-その後、Quartzプロジェクト内でプラグインをインストールします。
+Quartz 5.6 の検証コピーで、最初のコマンドでほかのプラグインへの影響を確認してから取得します。`quartz.lock.json` の取得先とコミットも確認してください。
 
 ```sh
-npx quartz plugin install --from-config quartz-image-grid-captions
+npx quartz plugin install --from-config --dry-run
+npx quartz plugin install --from-config
+npx quartz build
 ```
 
 ローカルでプラグインを開発する場合は、Node.js 22以降でビルドし、相対パスを指定できます。
@@ -26,7 +32,7 @@ npm run check
 ```
 
 ```yaml
-  - source: ../quartz-image-grid-captions
+  - source: ../Quartz5Plugins/plugins/quartz-image-grid-captions
     enabled: true
     order: 70
 ```
@@ -36,7 +42,7 @@ npm run check
 TypeScript設定を直接利用する環境では、ビルド済みエントリから `ImageGridCaptions` をimportしてtransformers配列に追加できます。
 
 ```ts
-import { ImageGridCaptions } from "../quartz-image-grid-captions/dist/index.js"
+import { ImageGridCaptions } from "../Quartz5Plugins/plugins/quartz-image-grid-captions/dist/index.js"
 // transformers: [...既存のTransformer, ImageGridCaptions()]
 ```
 
