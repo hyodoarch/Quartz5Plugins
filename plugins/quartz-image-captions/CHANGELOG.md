@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Support Obsidian image wrappers and bare images while keeping figure styling, sizing and embed metadata.
+- Restore protected Markdown credits in inline images and prevent nested figures.
+- Set the default order to 45. Update explicit `order: 35` entries in site configurations.
+- Thanks to [SheathedBlade](https://github.com/SheathedBlade) for [the report](https://github.com/hyodoarch/quartz-image-captions/issues/1) and [the patch](https://github.com/hyodoarch/quartz-image-captions/pull/2).
+
 ## 0.2.0
 
 - Added support for multiple captioned images in the same paragraph.

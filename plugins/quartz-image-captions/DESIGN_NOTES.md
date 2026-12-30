@@ -1,9 +1,3 @@
----
-draft: true
----
-以下をそのまま `DESIGN_NOTES.md` として保存できる形にまとめます。
-
-````md
 # Quartz Image Captions — Design Notes
 
 ## 1. この文書について
@@ -31,7 +25,7 @@ Obsidian では通常、画像を次のように埋め込む。
 
 ```md
 ![[image.jpg]]
-````
+```
 
 画像幅も指定できる。
 
@@ -197,12 +191,22 @@ htmlPlugins()
 推奨 order は現在次の通り。
 
 ```text
-30  Obsidian Flavored Markdown
-35  Quartz Image Captions
-40  GitHub Flavored Markdown
+30  GitHub Flavored Markdown
+40  Obsidian Flavored Markdown
+45  Quartz Image Captions
+60  Links
 ```
 
 ---
+
+### 6.1 Quartz 5.3以降での処理（v0.2.1）
+
+[Issue #1](https://github.com/hyodoarch/quartz-image-captions/issues/1) と [SheathedBlade 氏のPR #2](https://github.com/hyodoarch/quartz-image-captions/pull/2) を反映。OFM が生成する `span.image-embed` は、空白を除いて子が `img` 1件の場合に画像とみなす。`internal-embed` の有無は問わない。旧形式の直接の `img` も扱う。
+
+1. `textTransform` で保護したリンク付き別名は、figure 化の可否を判定する前に img とラッパーの alt で復元する。本文中の画像にも保護記号を残さない。
+2. 画像と改行だけの段落は、全画像に説明があるときに限り、画像ごとに figure に置き換える。自動で補われたファイル名、幅だけの指定、絵文字は説明として扱わない。変換しないグループの埋め込み属性を維持する。
+3. ラッパーのクラスやデータ属性を figure に引き継ぐ。寸法は img の値を優先し、ラッパーの指定も参照する。画像は figure の直下に残し、既存のCSSと画像グリッドに対応する。
+4. 既存の figure や figcaption、リンク、見出し、文中の span には新たな figure を挿入しない。ブロックを置ける親の下で変換する。
 
 ## 7. キャプションの解析
 
@@ -832,9 +836,9 @@ CSS コードそのものを完全に共通化することは難しいが、
 
 ---
 
-## 24. 現在のサポート範囲 — v0.2.0
+## 24. サポート範囲 — v0.2.1
 
-v0.2.0 時点では主に次をサポートする。
+6.1節の埋め込み形式に加えて、次の記法をサポートする。
 
 - Obsidian-style image embed
     
@@ -1016,39 +1020,15 @@ Quartz Community Plugin は `dist/` を利用するため、ソース変更後�
 
 ## 29. 更新手順
 
-プラグイン側：
-
-```bash
-npm test
-npm run build
-git add -A
-git commit -m "..."
-git push
-```
-
-Quartz サイト側：
-
-```bash
-npx quartz plugin install --latest quartz-image-captions
-```
-
-その後、
-
-```bash
-npx quartz build --serve
-```
-
-でローカル確認する。
+集約先の `plugins/quartz-image-captions` で検査し、生成した dist を含めて差分を確認する。[検証手順](NEXT_STEPS.md) に従ってサイトの検証コピーで対象だけを更新する。既存の `order: 35` は YAML でも45に直す。
 
 ---
 
 ## 30. バージョン
 
-現在：
+### v0.2.1
 
-```text
-v0.2.0
-```
+画像ラッパー、保護した別名、処理順、入れ子の修正は6.1節を参照。
 
 ### v0.1.0
 
@@ -1142,8 +1122,3 @@ Quartz を公開環境
 として利用しても、画像キャプションのためだけに Markdown を書き換える必要がない状態を目標とする。
 
 プラグインはその二つの環境の差を吸収するための小さな互換レイヤーとして設計する。
-
-```
-
-一点だけ、この原稿を作っていて気づくところがあります。**README は英語、DESIGN_NOTES は日本語**という構成で問題ないと思います。README は第三者がリポジトリを見たときの説明、DESIGN_NOTES は今後こちらで改修するときの技術メモ、と役割が明確になります。
-```

@@ -1,5 +1,11 @@
 # Source review fixes
 
+## 0.2.1
+
+[SheathedBlade’s contribution](https://github.com/hyodoarch/quartz-image-captions/pull/2) separates alias restoration from figure creation. The merged implementation also accepts the compact `span.image-embed` form used in the collection’s regression tests. It preserves embed metadata and avoids nested figures. See [the design](DESIGN_NOTES.md) and [verification steps](NEXT_STEPS.md).
+
+## Earlier fixes
+
 This revision was rebuilt against the current Quartz v5 community plugin template and current `obsidian-flavored-markdown` source.
 
 Key fixes:

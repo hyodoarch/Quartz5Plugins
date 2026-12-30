@@ -1,34 +1,16 @@
-# Next steps before the first GitHub push
+# Update and verification checklist
 
-1. Create an empty GitHub repository named `quartz-image-captions`.
-2. Copy this project into the local repository.
-3. Replace `YOUR_GITHUB_ID` in `README.md` after deciding the repository owner.
-4. Run:
+1. Run `node scripts/check.mjs quartz-image-captions` from the Quartz5Plugins root. Check the changes to source, tests, package metadata, documentation and built files.
+2. In a clean Quartz 5.6 site with this plugin already installed from Quartz5Plugins, run the commands below. Check the intended revision before applying the update.
 
-   ```bash
-   npm install
-   npm run format:write
-   npm run check
-   npm run build
+   ```sh
+   npx quartz plugin install quartz-image-captions --latest --dry-run
+   npx quartz plugin install quartz-image-captions --latest
+   git diff -- quartz.lock.json
+   npx quartz build
+   npx quartz build --offline --output offline-site
    ```
 
-5. Confirm that `package-lock.json` and the generated `dist/` files exist.
-6. Commit **including `dist/`**.
-7. Push to GitHub.
-8. Install it into a Quartz test site with:
-
-   ```bash
-   npx quartz plugin add github:YOUR_GITHUB_ID/quartz-image-captions
-   ```
-
-9. Put it after `obsidian-flavored-markdown` and before `github-flavored-markdown`; order `35` is the intended default.
-10. First test only these four cases:
-
-    ```md
-    ![[image.jpg]]
-    ![[image.jpg|405]]
-    ![[image.jpg|日本語キャプション]]
-    ![[image.jpg|日本語キャプション|405]]
-    ```
-
-11. After those pass, test `left`, `center`, `right`, `%`, Markdown links, and `<<wikilinks>>`.
+3. Test an artist credit with a Markdown link, both alone and in a sentence. Check the figure, link destination, width and alignment. No protected aliases should remain on the image or wrapper.
+4. Check bare images, size-only embeds, mixed groups, grids and existing figures. Verify that images open and captions remain readable at phone and desktop widths.
+5. Confirm the new lock in a fresh checkout. Keep the previous revision available for rollback.

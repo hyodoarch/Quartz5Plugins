@@ -76,57 +76,38 @@ The Obsidian plugin defaults to an empty regex. This Quartz plugin does the same
 If you use `|left`, `|center`, or `|right` and want those tokens removed from the displayed caption, configure the same regex you are using in Obsidian:
 
 ```yaml
-plugins:
-  - source: github:YOUR_GITHUB_ID/quartz-image-captions
-    enabled: true
-    order: 35
-    options:
-      captionRegex: "^([^|]+)"
+captionRegex: "^([^|]+)"
 ```
 
-## Installation
+## Installation in Quartz 5.6
 
-After this repository is pushed to GitHub:
-
-```bash
-npx quartz plugin add github:YOUR_GITHUB_ID/quartz-image-captions
-```
-
-Recommended configuration:
+Replace any previous entry for this plugin in `quartz.config.yaml` and retain your options. Change explicit `order: 35` settings to `45`. The transformer runs after GitHub Flavored Markdown (30) and Obsidian Flavored Markdown (40), before link resolution (60).
 
 ```yaml
 plugins:
-  - source: "@quartz-community/obsidian-flavored-markdown"
+  - source:
+      repo: github:hyodoarch/Quartz5Plugins
+      subdir: plugins/quartz-image-captions
+      name: quartz-image-captions
     enabled: true
-    order: 30
-
-  - source: github:YOUR_GITHUB_ID/quartz-image-captions
-    enabled: true
-    order: 35
+    order: 45
     options:
       captionRegex: "^([^|]+)"
-
-  - source: "@quartz-community/github-flavored-markdown"
-    enabled: true
-    order: 40
 ```
+
+Preview changes in a clean site checkout. Check for removals before applying the plan.
+
+```sh
+npx quartz plugin install --from-config --dry-run
+npx quartz plugin install --from-config
+npx quartz build
+```
+
+Save the configuration and `quartz.lock.json` together. On another machine, run `npx quartz plugin install` to reproduce the pinned version. For an existing installation from this subdirectory, see [the update checklist](NEXT_STEPS.md).
 
 ## Development
 
-Requirements:
-
-- Node.js 22+
-- npm 10.9.2+
-
-Install and verify:
-
-```bash
-npm install
-npm run check
-npm run build
-```
-
-**Important:** Quartz community plugins commit the generated `dist/` directory. Run `npm run build` and commit `dist/` before publishing the repository.
+From the Quartz5Plugins root, run `node scripts/check.mjs quartz-image-captions`. Include the generated `dist/` in the plugin change. See [design notes](DESIGN_NOTES.md) and [implementation notes](REVIEW_FIXES.md).
 
 ## Generated HTML
 
@@ -144,6 +125,8 @@ A captioned image becomes approximately:
 v0.2.x supports standalone captioned images, multiple consecutive captioned images in the same paragraph, and Markdown links inside captions.
 
 Existing captionless embeds such as `![[image.jpg]]` and `![[image.jpg|405]]` are left as normal images.
+
+The transformer accepts bare images and single-image Obsidian embeds. It keeps embed classes and data attributes on the figure. Images mixed with prose stay inline, with protected Markdown aliases restored in their alt text. Mixed groups of captioned and captionless images stay in their paragraph. Existing figures are not wrapped again.
 
 Text wrapping around floated images is intentionally left to the site's CSS.
 
