@@ -15,7 +15,6 @@
 - Added support for Markdown links inside Obsidian-style image captions.
 - Image-to-text wrapping behavior remains controlled by site CSS.
 
-
 ## 0.1.0
 
 - Initial Quartz v5 transformer scaffold.

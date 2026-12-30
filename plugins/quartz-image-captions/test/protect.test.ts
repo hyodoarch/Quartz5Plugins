@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  decodeProtectedCaptionAlias,
-  protectCaptionMarkdownAliases,
-} from "../src/protect";
+import { decodeProtectedCaptionAlias, protectCaptionMarkdownAliases } from "../src/protect";
 
 describe("caption Markdown link protection", () => {
   it("protects a Markdown link inside an Obsidian image caption", () => {
-    const source =
-      "![[image.jpg|Caption [Wikipedia](https://example.com)|right|350]]";
+    const source = "![[image.jpg|Caption [Wikipedia](https://example.com)|right|350]]";
 
     const result = protectCaptionMarkdownAliases(source);
 
@@ -22,21 +18,16 @@ describe("caption Markdown link protection", () => {
   });
 
   it("restores the complete caption alias", () => {
-    const source =
-      "![[image.jpg|Caption [Wikipedia](https://example.com)|right|350]]";
+    const source = "![[image.jpg|Caption [Wikipedia](https://example.com)|right|350]]";
 
     const protectedSource = protectCaptionMarkdownAliases(source);
 
-    const match = protectedSource.match(
-      /!\[\[image\.jpg\|(.+)\]\]/,
-    );
+    const match = protectedSource.match(/!\[\[image\.jpg\|(.+)\]\]/);
 
     if (!match?.[1]) throw new Error("Caption alias was not protected");
 
     const restored = decodeProtectedCaptionAlias(match[1]);
 
-    expect(restored).toBe(
-      "Caption [Wikipedia](https://example.com)|right|350",
-    );
+    expect(restored).toBe("Caption [Wikipedia](https://example.com)|right|350");
   });
 });

@@ -5,17 +5,8 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "dist",
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
-  "include": [
-    "src",
-    "types"
-  ],
-  "exclude": [
-    "dist",
-    "node_modules",
-    "test"
-  ]
+  "include": ["src", "types"],
+  "exclude": ["dist", "node_modules", "test"]
 }

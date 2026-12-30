@@ -10,10 +10,7 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "noUncheckedIndexedAccess": true,
-    "types": [
-      "node",
-      "vitest/globals"
-    ],
+    "types": ["node", "vitest/globals"],
     "rootDir": ".",
     "outDir": "dist",
     "declaration": true,
@@ -22,11 +19,5 @@
     "noEmit": true,
     "verbatimModuleSyntax": true
   },
-  "include": [
-    "src",
-    "test",
-    "types",
-    "tsup.config.ts",
-    "vitest.config.ts"
-  ]
+  "include": ["src", "test", "types", "tsup.config.ts", "vitest.config.ts"]
 }

@@ -11,23 +11,32 @@ const baseOptions: ImageCaptionsOptions = {
 
 describe("parseImageCaption", () => {
   it("keeps a basic caption", () => {
-    const result = parseImageCaption("ランドリー室。", "image.jpg", undefined, undefined, baseOptions);
+    const result = parseImageCaption(
+      "ランドリー室。",
+      "image.jpg",
+      undefined,
+      undefined,
+      baseOptions,
+    );
     expect(result.caption).toBe("ランドリー室。");
   });
 
   it("detects right alignment", () => {
-    const result = parseImageCaption("caption|right", "image.jpg", undefined, undefined, baseOptions);
-    expect(result.alignment).toBe("right");
-  });
-
-  it("uses Obsidian-compatible caption regex filtering", () => {
     const result = parseImageCaption(
       "caption|right",
       "image.jpg",
       undefined,
       undefined,
-      { ...baseOptions, captionRegex: "^([^|]+)" },
+      baseOptions,
     );
+    expect(result.alignment).toBe("right");
+  });
+
+  it("uses Obsidian-compatible caption regex filtering", () => {
+    const result = parseImageCaption("caption|right", "image.jpg", undefined, undefined, {
+      ...baseOptions,
+      captionRegex: "^([^|]+)",
+    });
     expect(result.caption).toBe("caption");
   });
 
@@ -50,12 +59,24 @@ describe("parseImageCaption", () => {
   });
 
   it("uses filename with extension for %.%", () => {
-    const result = parseImageCaption("%.%", "assets/my-photo.jpg", undefined, undefined, baseOptions);
+    const result = parseImageCaption(
+      "%.%",
+      "assets/my-photo.jpg",
+      undefined,
+      undefined,
+      baseOptions,
+    );
     expect(result.caption).toBe("my-photo.jpg");
   });
 
   it("renders escaped percent literally", () => {
-    const result = parseImageCaption("\\%", "assets/my-photo.jpg", undefined, undefined, baseOptions);
+    const result = parseImageCaption(
+      "\\%",
+      "assets/my-photo.jpg",
+      undefined,
+      undefined,
+      baseOptions,
+    );
     expect(result.caption).toBe("%");
   });
 });

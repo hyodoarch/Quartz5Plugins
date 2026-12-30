@@ -71,7 +71,7 @@ Obsidian の Image Captions を導入しても、その機能は Quartz には�
 当初は Quartz の `custom.scss` だけで、
 
 ```html
-<p><img></p>
+<p><img /></p>
 <p>キャプション</p>
 ```
 
@@ -80,17 +80,16 @@ Obsidian の Image Captions を導入しても、その機能は Quartz には�
 しかし、この方法には次の問題があった。
 
 - 通常の段落とキャプションを HTML 構造上区別できない
-    
+
 - `<br>` の生成状況に影響される
-    
+
 - 画像幅によって段落の挙動が変わる
-    
+
 - left / right / center などの配置情報を扱いにくい
-    
+
 - Obsidian Image Captions の記法と Quartz の表示処理が分離してしまう
-    
+
 - CSS 側に過剰な推測処理が必要になる
-    
 
 そこで、CSS で見た目だけを模倣するのではなく、Quartz 用の Transformer Plugin として Image Captions の記法を解釈することにした。
 
@@ -115,9 +114,8 @@ Obsidian の Image Captions を導入しても、その機能は Quartz には�
 一つの Markdown ファイルを、
 
 - Obsidian で編集・閲覧
-    
+
 - Quartz で公開
-    
 
 の両方にそのまま使用できることを優先する。
 
@@ -129,14 +127,8 @@ Obsidian の Image Captions を導入しても、その機能は Quartz には�
 
 ```html
 <figure class="image-captions-figure image-captions-right">
-  <img
-    src="image.jpg"
-    alt="これはキャプションです|right"
-    width="350"
-  >
-  <figcaption class="image-captions-caption">
-    これはキャプションです
-  </figcaption>
+  <img src="image.jpg" alt="これはキャプションです|right" width="350" />
+  <figcaption class="image-captions-caption">これはキャプションです</figcaption>
 </figure>
 ```
 
@@ -301,7 +293,7 @@ captionRegex: "^([^|]+)"
 例えば、
 
 ```html
-<img alt="ランドリー室。|right">
+<img alt="ランドリー室。|right" />
 ```
 
 のようになる場合がある。
@@ -320,7 +312,7 @@ captionRegex: "^([^|]+)"
 
 ```html
 <p>
-  <img>
+  <img />
 </p>
 ```
 
@@ -353,8 +345,8 @@ Quartz がこれを同一 paragraph 内の複数 image node として生成し�
 
 ```html
 <p>
-  <img>
-  <img>
+  <img />
+  <img />
 </p>
 ```
 
@@ -449,7 +441,7 @@ __QIC_CAPTION_xxxxxxxxx_END__
 そのため Obsidian Flavored Markdown は、
 
 ```md
-![[image.jpg|__QIC_CAPTION_xxxxxxxxx_END__]]
+![[image.jpg|**QIC_CAPTION_xxxxxxxxx_END**]]
 ```
 
 を通常の画像 embed として解析できる。
@@ -461,9 +453,7 @@ image node が生成された後、`quartz-image-captions` がこの一時文字
 最終的には、
 
 ```html
-<figcaption>
-  Caption <a href="https://example.com">Wikipedia</a>
-</figcaption>
+<figcaption>Caption <a href="https://example.com">Wikipedia</a></figcaption>
 ```
 
 となる。
@@ -615,41 +605,38 @@ image.jpg
 ### figure
 
 - 背景なし
-    
+
 - padding なし
-    
+
 - border-radius なし
-    
+
 - 画像幅に合わせた `fit-content`
-    
+
 - 最大幅は本文幅を超えない
-    
 
 ### 画像
 
 - `display: block`
-    
+
 - `max-width: 100%`
-    
+
 - `height: auto`
-    
+
 - margin / padding なし
-    
 
 ### キャプション
 
 - 14px
-    
+
 - ゴシック体
-    
+
 - `line-height: 1.6`
-    
+
 - 左揃え
-    
+
 - 背景なし
-    
+
 - padding なし
-    
 
 これらは `quartz-image-captions` の一般仕様ではなく、「無聊写記」のサイトデザインである。
 
@@ -745,9 +732,8 @@ Quartz では当初、
 一方、Obsidian の実際の表示では、
 
 - 小さい画像同士は横並びになる
-    
+
 - 通常本文が始まると、その本文は画像の横へ回り込まない
-    
 
 という挙動になっていた。
 
@@ -777,9 +763,7 @@ Quartz では当初、
 Quartz では主に、
 
 ```html
-<figure class="image-captions-figure image-captions-left">
-  ...
-</figure>
+<figure class="image-captions-figure image-captions-left">...</figure>
 ```
 
 自体をレイアウト対象にできる。
@@ -841,35 +825,34 @@ CSS コードそのものを完全に共通化することは難しいが、
 6.1節の埋め込み形式に加えて、次の記法をサポートする。
 
 - Obsidian-style image embed
-    
+
 - キャプション
-    
+
 - width
-    
+
 - height
-    
+
 - `left`
-    
+
 - `center`
-    
+
 - `right`
-    
+
 - captionRegex
-    
+
 - Filename placeholders
-    
+
 - Caption Markdown
-    
+
 - Caption 外部 Markdown Link
-    
+
 - `<<wikilink>>`
-    
+
 - 同一段落内の複数キャプション画像
-    
+
 - 連続画像の個別 `<figure>` 化
-    
+
 - Standard Markdown image
-    
 
 ---
 
@@ -880,50 +863,48 @@ CSS コードそのものを完全に共通化することは難しいが、
 担当するもの：
 
 - Markdown / image metadata の解析
-    
+
 - キャプション抽出
-    
+
 - width / height
-    
+
 - alignment
-    
+
 - Markdown link 保護
-    
+
 - Markdown link 復元
-    
+
 - Caption Markdown
-    
+
 - `<figure>`
-    
+
 - `<figcaption>`
-    
+
 - 基本 CSS
-    
 
 ### Quartz サイト側 custom.scss
 
 担当するもの：
 
 - 本文幅
-    
+
 - 画像の最大表示幅
-    
+
 - figure の配置位置
-    
+
 - キャプションのフォント
-    
+
 - キャプションの文字サイズ
-    
+
 - キャプションの text-align
-    
+
 - float 間隔
-    
+
 - 複数画像の横並び調整
-    
+
 - 本文の回り込み可否
-    
+
 - モバイル表示調整
-    
 
 この分離を維持する。
 
@@ -973,25 +954,24 @@ image node 以降の問題
 確認対象には次が含まれる。
 
 - 基本 caption
-    
+
 - alignment
-    
+
 - captionRegex
-    
+
 - trailing width
-    
+
 - Filename placeholder
-    
+
 - escaped %
-    
+
 - caption wikilink
-    
+
 - 複数画像対応
-    
+
 - Markdown Link alias の保護
-    
+
 - 保護 alias の復元
-    
 
 機能を追加するときは、可能な限り対応するテストも追加する。
 
@@ -1037,32 +1017,30 @@ Quartz Community Plugin は `dist/` を利用するため、ソース変更後�
 主な機能：
 
 - Caption
-    
+
 - width
-    
+
 - alignment
-    
+
 - Filename placeholder
-    
+
 - Caption Markdown
-    
+
 - `<<wikilink>>`
-    
 
 ### v0.2.0
 
 主な追加・改善：
 
 - 同一段落内の複数キャプション画像
-    
+
 - 空行なしの連続画像
-    
+
 - 複数 `<figure>` への変換
-    
+
 - Caption 内 Markdown Link の保護・復元
-    
+
 - Obsidian / Quartz 間の実運用互換性改善
-    
 
 詳細は `CHANGELOG.md` を参照。
 
@@ -1075,21 +1053,20 @@ Quartz Community Plugin は `dist/` を利用するため、ソース変更後�
 今後は先に機能を増やすのではなく、実際の Quartz サイトで使用しながら、
 
 - Obsidian との表示差
-    
+
 - モバイル表示
-    
+
 - 特殊な Caption Markdown
-    
+
 - 複数画像
-    
+
 - left / center / right
-    
+
 - 長いキャプション
-    
+
 - 外部リンク
-    
+
 - 内部リンク
-    
 
 などで問題が発生した場合に対応する。
 

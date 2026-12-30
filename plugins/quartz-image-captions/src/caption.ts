@@ -1,8 +1,4 @@
-import type {
-  ImageCaptionAlignment,
-  ImageCaptionsOptions,
-  ParsedImageCaption,
-} from "./types";
+import type { ImageCaptionAlignment, ImageCaptionsOptions, ParsedImageCaption } from "./types";
 
 const filenamePlaceholder = "%";
 const filenameExtensionPlaceholder = "%.%";
@@ -112,7 +108,7 @@ export function parseImageCaption(
 }
 
 function escapeMarkdownLabel(value: string): string {
-  return value.replace(/([\\\[\]])/g, "\\$1");
+  return value.replace(/([\\[\]])/g, "\\$1");
 }
 
 function escapeMarkdownDestination(value: string): string {

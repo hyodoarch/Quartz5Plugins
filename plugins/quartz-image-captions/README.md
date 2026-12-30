@@ -32,7 +32,6 @@ Multiple captioned images can be written consecutively without blank lines:
 
 Each image is converted to its own `<figure>`, allowing multiple floated images to sit side by side when space permits.
 
-
 ### Caption Markdown
 
 Inline Markdown is rendered inside the caption:
@@ -115,7 +114,7 @@ A captioned image becomes approximately:
 
 ```html
 <figure class="image-captions-figure image-captions-right">
-  <img src="..." alt="This is a caption|right" width="405">
+  <img src="..." alt="This is a caption|right" width="405" />
   <figcaption class="image-captions-caption">This is a caption</figcaption>
 </figure>
 ```

@@ -7,7 +7,10 @@ import { protectCaptionMarkdownAliases } from "../src/protect";
 vi.mock("../src/styles/image-captions.scss", () => ({ default: "" }));
 
 const credit = "出典 [Artist](https://example.com)|right|350";
-const marker = protectCaptionMarkdownAliases(`![[red.jpg|${credit}]]`).slice(11, -2);
+const marker = protectCaptionMarkdownAliases(`![[red.jpg|${credit}]]`).slice(
+  "![[red.jpg|".length,
+  -2,
+);
 
 function el(
   tagName: string,
@@ -20,7 +23,7 @@ function el(
 function embed(alt = marker) {
   const img = el("img", [], { src: "/red.jpg", alt });
   return el("span", [img], {
-    className: "internal-embed media-embed image-embed is-loaded",
+    className: ["internal-embed", "media-embed", "image-embed", "is-loaded"],
     src: "red.jpg",
     alt,
     dataId: "image-1",
@@ -104,7 +107,7 @@ it.each(["a", "h2", "span", "figure", "figcaption"])("avoids wrapping images ins
 });
 
 it("does not reinterpret an arbitrary span or a multi-image embed", () => {
-  const other = el("span", [el("img", [], { alt: "red" })], { className: "other" });
+  const other = el("span", [el("img", [], { alt: "red" })], { className: ["other"] });
   const group = embed("red");
   group.children.push(el("img", [], { alt: "blue" }));
   for (const node of [other, group]) expect(render(el("p", [node]))[0]?.tagName).toBe("p");

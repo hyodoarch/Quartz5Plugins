@@ -7,17 +7,11 @@ export function encodeProtectedCaptionAlias(value: string): string {
 }
 
 export function decodeProtectedCaptionAlias(value: string): string {
-  if (
-    !value.startsWith(protectedCaptionPrefix) ||
-    !value.endsWith(protectedCaptionSuffix)
-  ) {
+  if (!value.startsWith(protectedCaptionPrefix) || !value.endsWith(protectedCaptionSuffix)) {
     return value;
   }
 
-  const encoded = value.slice(
-    protectedCaptionPrefix.length,
-    -protectedCaptionSuffix.length,
-  );
+  const encoded = value.slice(protectedCaptionPrefix.length, -protectedCaptionSuffix.length);
 
   if (!/^[A-Za-z0-9_-]+$/.test(encoded)) {
     return value;
